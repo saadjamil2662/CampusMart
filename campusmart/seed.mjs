@@ -2,7 +2,12 @@ import postgres from "postgres";
 import bcrypt from "bcryptjs";
 import fs from "node:fs";
 const db = postgres(process.env.DATABASE_URL);
-const hash = await bcrypt.hash(process.env.DEMO_PASSWORD, 12);
+const hosted = process.argv.includes("--hosted-demo");
+if (hosted && !process.env.DATABASE_URL?.includes("sslmode=require"))
+  throw Error("Expected a fresh hosted Postgres database with SSL required");
+const hash = hosted
+  ? "disabled"
+  : await bcrypt.hash(process.env.DEMO_PASSWORD, 12);
 await db.begin(async (s) => {
   await s.file("migrations/001.sql");
   await s`insert into users(email,name,password_hash,role) select (case when i=1 then 'admin' when i<=51 then 'vendor'||(i-1) else 'buyer'||(i-51) end)||'@campus.test','Member '||i,${hash},case when i=1 then 'admin' when i<=51 then 'vendor' else 'buyer' end from generate_series(1,551)i`;
@@ -12,6 +17,17 @@ await db.begin(async (s) => {
   await s`insert into orders(buyer_id,status,total_cents) select 52+(i-1)%500,'completed',price_cents from generate_series(1,5000)i join products on id=1+(i-1)%2000 order by i`;
   await s`insert into order_items select id,1+(id-1)%2000,1,total_cents from orders`;
   await s`insert into reviews(product_id,user_id,rating,body) values(1,52,5,'Clean pages and the worked examples are easy to follow.')`;
+  await s.file("migrations/003.sql");
+  if (hosted) {
+    for (const account of ["admin", "vendor1", "buyer1"]) {
+      const secret = process.env[account.toUpperCase() + "_PASSWORD"];
+      if (!secret || secret.length < 20)
+        throw Error("Set individual hosted login passwords first");
+      await s`update users set password_hash=${await bcrypt.hash(secret, 12)} where email=${account + "@campus.test"}`;
+    }
+    await s.file("migrations/002.sql");
+    return;
+  }
   await s`analyze`;
   const queries = [
     "select * from orders where buyer_id=52 order by id desc",

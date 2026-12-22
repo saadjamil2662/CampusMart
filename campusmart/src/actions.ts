@@ -128,6 +128,7 @@ export async function edit(id: number, f: FormData) {
       .filter((x): x is File => x instanceof File && x.size > 0);
     if (files.length > 5) fail(back, "Choose up to five images.");
     const urls: string[] = [];
+    const photos = new Map<string, Buffer>();
     for (const file of files) {
       if (
         file.size > 2000000 ||
@@ -141,12 +142,16 @@ export async function edit(id: number, f: FormData) {
       if (!meta || "image/" + meta.format !== file.type)
         fail(back, "Invalid image.");
       const name = crypto.randomUUID() + ".webp";
-      await fs.mkdir("uploads", { recursive: true });
-      await pic
+      const image = await pic
         .rotate()
         .resize({ width: 1400, withoutEnlargement: true })
         .webp()
-        .toFile("uploads/" + name);
+        .toBuffer();
+      if (process.env.VERCEL) photos.set(name, image);
+      else {
+        await fs.mkdir("uploads", { recursive: true });
+        await fs.writeFile("uploads/" + name, image);
+      }
       urls.push("/media/" + name);
     }
     await db.begin(async (s) => {
@@ -163,6 +168,9 @@ export async function edit(id: number, f: FormData) {
         ? await s`update products set ${s(data)},updated_at=now() where id=${id} and vendor_id=${u.vendor} and status!='removed' and stock=${Number(f.get("original"))} returning id`
         : await s`insert into products ${s(data)} returning id`;
       if (!row) fail(path, "Stock or listing changed. Reopen the editor.");
+      for (const [name, data] of photos) {
+        await s`insert into media_files(name,bytes) values(${name},${data})`;
+      }
       if (urls.length)
         await s`delete from product_images where product_id=${row.id}`;
       for (const [i, url] of urls.entries())
