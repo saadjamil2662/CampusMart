@@ -1,6 +1,8 @@
 # CampusMart
 CSC337 · Next.js 16 App Router, TypeScript, PostgreSQL 18 and Drizzle with Postgres.js.
 
+[Public read-only preview](https://campusmart-bai6-046.vercel.app) � Search, filters and listing details. The preview contains only public fields from the local synthetic catalogue. Rebuild with `node --env-file=.env.local preview.mjs` using the original local course database only. The complete application below requires PostgreSQL.
+
 ## Team
 
 - Saad Jamil · FA23-BAI-046
