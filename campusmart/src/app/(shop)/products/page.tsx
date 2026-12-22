@@ -16,7 +16,7 @@ async function Results({ params }: { params: Params }) {
   if (data.cursor) query.set("page", data.cursor);
   return (
     <>
-      <form className="row" key={query.toString()} action="/products">
+      <form className="row filters" key={query.toString()} action="/products">
         <input
           aria-label="Keywords"
           name="q"

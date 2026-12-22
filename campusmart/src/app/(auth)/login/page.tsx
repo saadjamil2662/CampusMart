@@ -1,6 +1,10 @@
 import { auth } from "@/actions";
 import Link from "next/link";
-export default async function Page({
+import {Suspense} from 'react'
+export default function Page(props:{ searchParams: Promise<{ next?: string }> }){
+ return <Suspense fallback={<div className="skeleton"/>}><Credentials {...props}/></Suspense>
+}
+async function Credentials({
   searchParams,
 }: {
   searchParams: Promise<{ next?: string }>;

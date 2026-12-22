@@ -1,3 +1,5 @@
+import Inspector from "@/app/_components/inspector";
+import Loading from "../loading";
 import { listing, photo } from "@/store";
 import { db } from "@/db";
 import { key, money } from "@/check";
@@ -59,7 +61,14 @@ async function Gallery({ id }: { id: number }) {
     />
   ));
 }
-export default async function Page(props: Props) {
+export default function Page(props: Props) {
+  return (
+    <Suspense fallback={<Loading />}>
+      <Product {...props} />
+    </Suspense>
+  );
+}
+async function Product(props: Props) {
   const p = await get(props);
   return (
     <>
@@ -80,16 +89,36 @@ export default async function Page(props: Props) {
           }).replaceAll("<", "\\u003c"),
         }}
       />
+      <div className="trail">
+        <Link href="/products">Explore</Link> /{" "}
+        <Link href={"/categories/" + p.path}>{p.category}</Link>
+      </div>
       <section className="detail">
         <div>
-          <Image
-            className="cover"
-            src={photo(p)}
-            alt={p.title}
-            width={600}
-            height={450}
-            priority
-          />
+          {p.image || p.id > 2000 ? (
+            <Image
+              className="cover"
+              data-model={p.image ? "upload" : (p.id - 1) % 8}
+              src={photo(p)}
+              alt={p.title}
+              width={600}
+              height={450}
+              priority
+            />
+          ) : (
+            <Inspector model={(p.id - 1) % 8}>
+              {" "}
+              <Image
+                className="cover"
+                data-model={p.image ? "upload" : (p.id - 1) % 8}
+                src={photo(p)}
+                alt={p.title}
+                width={600}
+                height={450}
+                priority
+              />
+            </Inspector>
+          )}
           <Gallery id={p.id} />
         </div>
         <div>

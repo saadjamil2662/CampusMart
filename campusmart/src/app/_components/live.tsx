@@ -1,18 +1,17 @@
 "use client";
+import { Search as Lens, UserRound } from "lucide-react";
 import Link from "next/link";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect } from "react";
 import type { Item } from "@/db";
 export function Nav() {
   const path = usePathname();
   return (
     <nav>
       {Object.entries({
-        "/products": "Browse",
+        "/products": "Explore",
         "/vendors": "Shops",
         "/help": "Help",
-        "/account": "Account",
-        "/login": "Sign in",
       }).map(([url, label]) => (
         <Link
           key={url}
@@ -49,6 +48,7 @@ export function Search() {
         set([]);
       }}
     >
+      <Lens size={18} aria-hidden="true" />
       <input
         name="q"
         aria-label="Search marketplace"
@@ -77,5 +77,31 @@ export function Search() {
         </aside>
       )}
     </form>
+  );
+}
+
+export function AccountLink() {
+  const [path, set] = useState("/login");
+  useEffect(() => {
+    let active = true;
+    const refresh = () =>
+      fetch("/api/account-link", { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((data) => {
+          if (active && data?.path) set(data.path);
+        })
+        .catch(() => {});
+    refresh();
+    window.addEventListener("focus", refresh);
+    return () => {
+      active = false;
+      window.removeEventListener("focus", refresh);
+    };
+  }, []);
+  return (
+    <Link className="signin" href={path}>
+      <UserRound size={17} />
+      {path === "/login" ? "Sign in" : "Account"}
+    </Link>
   );
 }

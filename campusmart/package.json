@@ -9,15 +9,18 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@fontsource-variable/space-grotesk": "^5.3.1",
     "@next/bundle-analyzer": "^16.5.3",
     "bcryptjs": "^3.0.3",
     "drizzle-orm": "^0.45.4",
     "geist": "^1.10.0",
+    "lucide-react": "^1.95.0",
     "next": "16.5.3",
     "postgres": "^4.3.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "sharp": "^0.35.6",
+    "three": "^0.188.0",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -25,6 +28,7 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/three": "^0.188.0",
     "eslint": "^9.39.5",
     "eslint-config-next": "16.5.3",
     "lighthouse": "^13.9.1",

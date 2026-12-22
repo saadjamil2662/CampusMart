@@ -1,41 +1,45 @@
+import Departments from "./_components/departments";
 import Shop from "./(shop)/layout";
 import Link from "next/link";
-import { Grid, categories, tags } from "@/store";
+import { Grid, tags } from "@/store";
 import { Item, db } from "@/db";
-import Image from "next/image";
+import Mascot from "./_components/mascot";
+import { ArrowRight, ArrowUpRight, MapPin } from "lucide-react";
 export default async function Home() {
   "use cache";
   tags();
   const items = await db<Item[]>`select * from catalogue order by id limit 8`;
   return (
     <Shop>
-      <section className="hero">
-        <div>
-          <small>THE STUDENT MARKETPLACE</small>
-          <h1>Find it on campus.</h1>
-          <p>Reserve from student shops. Pick up between classes.</p>
-          <Link className="btn" href="/products">
-            Explore listings →
+      <section className="launch">
+        <div className="intro">
+          <div className="campus">
+            <MapPin size={16} strokeWidth={2.6} /> COMSATS · ISLAMABAD
+          </div>
+          <h1>
+            Your campus.
+            <br />
+            <em>Your market.</em>
+          </h1>
+          <p>
+            Shop student-run stores, reserve your finds and pick them up between
+            classes.
+          </p>
+          <Link className="action" href="/products">
+            Explore listings <ArrowRight size={20} />
           </Link>
         </div>
-        <Image
-          src="/hero.png"
-          alt="Books, headphones and a sketchbook"
-          sizes="(max-width: 620px) 85vw, 48vw"
-          width={1080}
-          height={810}
-          priority
-        />
+        <Mascot />
       </section>
-      <div className="row">
-        {categories.map((x) => (
-          <Link className="pill" key={x} href={"/categories/" + x}>
-            {x}
-          </Link>
-        ))}
+      <div className="shelf">
+        <h2>Featured finds</h2>
+        <Link href="/products">
+          View all <ArrowUpRight size={18} />
+        </Link>
       </div>
-      <h2>Featured finds</h2>
-      <Grid items={items} />
+      <Departments>
+        <Grid items={items} />
+      </Departments>
     </Shop>
   );
 }

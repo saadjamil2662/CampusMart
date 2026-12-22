@@ -1,5 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { browse, db, Item } from "@/db";
+import { Heart, Store } from "lucide-react";
+import { buy } from "@/actions";
 import Link from "next/link";
 import Image from "next/image";
 import { money } from "./check";
@@ -23,27 +25,43 @@ export async function search(query: string) {
   return browse(new URLSearchParams(query));
 }
 export function photo(p: Item) {
-  return p.image || "/item" + ((p.id - 1) % 8) + ".png";
+  return p.image || "/goods" + ((p.id - 1) % 8) + ".webp";
 }
 export function Grid({ items }: { items: Item[] }) {
   return (
     <section className="grid">
       {items.map((p, i) => (
-        <Link className="card" key={p.id} href={"/products/" + p.id}>
-          <Image
-            src={photo(p)}
-            alt={p.title}
-            sizes="(max-width: 900px) 45vw, 270px"
-            width={540}
-            height={405}
-            loading={i === 0 ? "eager" : "lazy"}
-          />
-          <small>
-            {p.shop} · {p.category}
-          </small>
-          <strong>{p.title}</strong>
-          <b>{money(p.price_cents)}</b>
-        </Link>
+        <article className="tile" data-type={p.path.split("/")[0]} key={p.id}>
+          <Link className="card" href={"/products/" + p.id}>
+            <div
+              className="visual"
+              data-model={p.image ? "upload" : (p.id - 1) % 8}
+            >
+              <Image
+                src={photo(p)}
+                alt={p.title}
+                sizes="(max-width: 900px) 45vw, 270px"
+                width={540}
+                height={405}
+                loading={i === 0 ? "eager" : "lazy"}
+              />
+            </div>
+            <small>
+              <Store size={14} />
+              {p.shop}
+            </small>
+            <strong>{p.title}</strong>
+            <b>{money(p.price_cents)}</b>
+          </Link>
+          <form action={buy.bind(null, p.id, "save")}>
+            <button
+              title="Save to wishlist"
+              aria-label={"Save " + p.title + " to wishlist"}
+            >
+              <Heart size={17} />
+            </button>
+          </form>
+        </article>
       ))}
     </section>
   );
