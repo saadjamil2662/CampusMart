@@ -1,0 +1,11 @@
+create table users(id serial primary key,email text unique not null,password_hash text not null,name text not null,role text default 'buyer' check(role in ('buyer','vendor','admin')),created_at timestamptz default now());
+create table sessions(token text primary key,user_id int references users,expires timestamptz default now()+interval '7 days');
+create table vendors(id serial primary key,owner_id int unique references users,slug text unique,name text,description text,status text default 'pending' check(status in ('pending','approved','suspended')));
+create table categories(id serial primary key,parent_id int references categories,slug text,name text,path text unique);
+create table products(id serial primary key,vendor_id int references vendors,category_id int references categories,title text,description text,price_cents int not null check(price_cents>0),stock int not null check(stock>=0),status text default 'draft' check(status in ('draft','published','removed')),created_at timestamptz default now(),updated_at timestamptz default now());
+create table product_images(product_id int references products,url text,position int,primary key(product_id,position));
+create table orders(id serial primary key,buyer_id int references users,status text default 'reserved',total_cents int,created_at timestamptz default now());
+create table order_items(order_id int references orders,product_id int references products,quantity int check(quantity>0),unit_price_cents int,primary key(order_id,product_id));
+create table reviews(id serial primary key,product_id int references products,user_id int references users,rating int check(rating between 1 and 5),body text,unique(product_id,user_id));
+create table wishlist_items(user_id int references users,product_id int references products,primary key(user_id,product_id));
+create view catalogue as select p.*,v.name shop,v.slug,c.path,c.name category,(select url from product_images where product_id=p.id order by position limit 1) image from products p join vendors v on v.id=p.vendor_id join categories c on c.id=p.category_id where p.status='published' and v.status='approved';

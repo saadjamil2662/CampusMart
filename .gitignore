@@ -1,0 +1,12 @@
+.tools/
+.pg*/
+*.log
+.pw
+.env.local
+clips/
+recording/
+frames/
+overview.jpg
+*udit*.json
+repeat.json
+*.zip

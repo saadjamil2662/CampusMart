@@ -1,0 +1,59 @@
+select * from orders where buyer_id=52 order by id desc
+Sort  (cost=99.67..99.69 rows=10 width=30) (actual time=0.750..0.751 rows=10.00 loops=1)
+  Sort Key: id DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=37
+  ->  Seq Scan on orders  (cost=0.00..99.50 rows=10 width=30) (actual time=0.054..0.712 rows=10.00 loops=1)
+        Filter: (buyer_id = 52)
+        Rows Removed by Filter: 4990
+        Buffers: shared hit=37
+Planning:
+  Buffers: shared hit=24
+Planning Time: 3.908 ms
+Execution Time: 0.803 ms
+
+select * from products where vendor_id=1 order by id desc
+Sort  (cost=73.06..73.16 rows=40 width=154) (actual time=0.476..0.480 rows=40.00 loops=1)
+  Sort Key: id DESC
+  Sort Method: quicksort  Memory: 31kB
+  Buffers: shared hit=47
+  ->  Seq Scan on products  (cost=0.00..72.00 rows=40 width=154) (actual time=0.029..0.450 rows=40.00 loops=1)
+        Filter: (vendor_id = 1)
+        Rows Removed by Filter: 1960
+        Buffers: shared hit=47
+Planning:
+  Buffers: shared hit=35
+Planning Time: 2.052 ms
+Execution Time: 0.514 ms
+
+select * from order_items where product_id=1
+Seq Scan on order_items  (cost=0.00..90.50 rows=3 width=16) (actual time=0.027..0.731 rows=3.00 loops=1)
+  Filter: (product_id = 1)
+  Rows Removed by Filter: 4997
+  Buffers: shared hit=28
+Planning:
+  Buffers: shared hit=17
+Planning Time: 2.137 ms
+Execution Time: 0.751 ms
+
+select id from products order by id offset 1900 limit 12
+Limit  (cost=106.68..107.35 rows=12 width=4) (actual time=2.168..2.174 rows=12.00 loops=1)
+  Buffers: shared hit=52
+  ->  Index Only Scan using products_pkey on products  (cost=0.28..112.28 rows=2000 width=4) (actual time=0.313..2.007 rows=1912.00 loops=1)
+        Heap Fetches: 1912
+        Index Searches: 1
+        Buffers: shared hit=52
+Planning Time: 0.126 ms
+Execution Time: 2.204 ms
+
+select id from products where id>1900 order by id limit 12
+Limit  (cost=0.28..1.69 rows=12 width=4) (actual time=0.034..0.040 rows=12.00 loops=1)
+  Buffers: shared hit=3
+  ->  Index Only Scan using products_pkey on products  (cost=0.28..12.03 rows=100 width=4) (actual time=0.032..0.037 rows=12.00 loops=1)
+        Index Cond: (id > 1900)
+        Heap Fetches: 12
+        Index Searches: 1
+        Buffers: shared hit=3
+Planning Time: 0.172 ms
+Execution Time: 0.068 ms
+

@@ -1,0 +1,13 @@
+@media (prefers-reduced-motion: no-preference) {
+  .enter {
+    animation: enter 0.25s ease-out;
+  }
+  @keyframes enter {
+    from {
+      transform: translateY(5px);
+    }
+    to {
+      transform: none;
+    }
+  }
+}

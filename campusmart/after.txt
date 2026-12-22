@@ -1,0 +1,71 @@
+select * from orders where buyer_id=52 order by id desc
+Sort  (cost=27.33..27.36 rows=10 width=30) (actual time=0.144..0.146 rows=10.00 loops=1)
+  Sort Key: id DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=10 read=2
+  ->  Bitmap Heap Scan on orders  (cost=4.36..27.17 rows=10 width=30) (actual time=0.113..0.129 rows=10.00 loops=1)
+        Recheck Cond: (buyer_id = 52)
+        Heap Blocks: exact=10
+        Buffers: shared hit=10 read=2
+        ->  Bitmap Index Scan on buyer_history  (cost=0.00..4.36 rows=10 width=0) (actual time=0.086..0.087 rows=10.00 loops=1)
+              Index Cond: (buyer_id = 52)
+              Index Searches: 1
+              Buffers: shared read=2
+Planning:
+  Buffers: shared hit=4 read=1
+Planning Time: 2.209 ms
+Execution Time: 0.686 ms
+
+select * from products where vendor_id=1 order by id desc
+Sort  (cost=53.81..53.91 rows=40 width=154) (actual time=0.203..0.208 rows=40.00 loops=1)
+  Sort Key: id DESC
+  Sort Method: quicksort  Memory: 31kB
+  Buffers: shared hit=40 read=2
+  ->  Bitmap Heap Scan on products  (cost=4.59..52.75 rows=40 width=154) (actual time=0.112..0.171 rows=40.00 loops=1)
+        Recheck Cond: (vendor_id = 1)
+        Heap Blocks: exact=40
+        Buffers: shared hit=40 read=2
+        ->  Bitmap Index Scan on inventory  (cost=0.00..4.58 rows=40 width=0) (actual time=0.082..0.083 rows=40.00 loops=1)
+              Index Cond: (vendor_id = 1)
+              Index Searches: 1
+              Buffers: shared read=2
+Planning:
+  Buffers: shared hit=5 read=3
+Planning Time: 4.269 ms
+Execution Time: 0.249 ms
+
+select * from order_items where product_id=1
+Bitmap Heap Scan on order_items  (cost=4.31..13.40 rows=3 width=16) (actual time=0.133..0.141 rows=3.00 loops=1)
+  Recheck Cond: (product_id = 1)
+  Heap Blocks: exact=3
+  Buffers: shared hit=3 read=2
+  ->  Bitmap Index Scan on purchases  (cost=0.00..4.30 rows=3 width=0) (actual time=0.098..0.099 rows=3.00 loops=1)
+        Index Cond: (product_id = 1)
+        Index Searches: 1
+        Buffers: shared read=2
+Planning:
+  Buffers: shared hit=4 read=1
+Planning Time: 3.172 ms
+Execution Time: 0.199 ms
+
+select id from products order by id offset 1900 limit 12
+Limit  (cost=106.68..107.35 rows=12 width=4) (actual time=1.332..1.337 rows=12.00 loops=1)
+  Buffers: shared hit=52
+  ->  Index Only Scan using products_pkey on products  (cost=0.28..112.28 rows=2000 width=4) (actual time=0.363..1.242 rows=1912.00 loops=1)
+        Heap Fetches: 1912
+        Index Searches: 1
+        Buffers: shared hit=52
+Planning Time: 0.179 ms
+Execution Time: 1.360 ms
+
+select id from products where id>1900 order by id limit 12
+Limit  (cost=0.28..1.69 rows=12 width=4) (actual time=0.032..0.038 rows=12.00 loops=1)
+  Buffers: shared hit=3
+  ->  Index Only Scan using products_pkey on products  (cost=0.28..12.03 rows=100 width=4) (actual time=0.030..0.036 rows=12.00 loops=1)
+        Index Cond: (id > 1900)
+        Heap Fetches: 12
+        Index Searches: 1
+        Buffers: shared hit=3
+Planning Time: 0.237 ms
+Execution Time: 0.060 ms
+
