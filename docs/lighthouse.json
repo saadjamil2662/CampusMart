@@ -1,0 +1,26 @@
+{
+  "http://127.0.0.1:3046/": {
+    "version": "13.9.1",
+    "performance": 0.66,
+    "accessibility": 1,
+    "seo": 1,
+    "LCP_ms": 2501.4809000000005,
+    "CLS": 0.02187120291616039
+  },
+  "http://127.0.0.1:3046/products": {
+    "version": "13.9.1",
+    "performance": 0.97,
+    "accessibility": 1,
+    "seo": 1,
+    "LCP_ms": 2363.862,
+    "CLS": 0.06281821434040308
+  },
+  "http://127.0.0.1:3046/products/1": {
+    "version": "13.9.1",
+    "performance": 0.92,
+    "accessibility": 1,
+    "seo": 1,
+    "LCP_ms": 1223.716,
+    "CLS": 3.713925065197913e-05
+  }
+}

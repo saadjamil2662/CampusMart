@@ -1,0 +1,123 @@
+1
+00:00:00,450 --> 00:00:10,300
+Welcome to CampusMart, a marketplace for campus pickup. This is the public storefront on Vercel, backed by Neon PostgreSQL.
+
+2
+00:00:10,950 --> 00:00:20,800
+Orbit is an original Three.js mascot. Watch the antenna, visor and backpack as the robot turns in three dimensions.
+
+3
+00:00:21,450 --> 00:00:31,300
+Pause stops the idle animation. You can still drag the model, and visitors who prefer reduced motion start with the scene paused.
+
+4
+00:00:31,950 --> 00:00:41,800
+Scroll down to see the eight sample designs. Each card uses a lightweight WebP still rendered from the same geometry as its interactive model.
+
+5
+00:00:42,450 --> 00:00:52,300
+Switching categories filters the featured cards in the browser. Choose Tech to compare the headphones and keyboard.
+
+6
+00:00:52,950 --> 00:01:02,800
+The headphones open with a static illustration. Selecting View in 3D loads the viewer on demand and keeps the purchase controls available.
+
+7
+00:01:03,450 --> 00:01:13,300
+Drag left and right to turn the headphones. A vertical drag changes the viewing angle so you can see the headband and ear cushions.
+
+8
+00:01:13,950 --> 00:01:23,800
+The rotation buttons work from the keyboard, too. Closing the viewer releases its rendering resources and restores the product image.
+
+9
+00:01:24,450 --> 00:01:34,300
+The watercolour set uses the same viewer. Rotate it to see the depth of the tray, the two brushes and the individual paint wells.
+
+10
+00:01:34,950 --> 00:01:44,800
+A shop page groups items by seller. Buyers can check pickup instructions before deciding which items to reserve.
+
+11
+00:01:45,450 --> 00:01:55,300
+The search box waits for a pause in typing. It then updates the address and requests suggestions without adding a history entry for every letter.
+
+12
+00:01:55,950 --> 00:02:05,800
+Select Books and set the price range from eighteen to nineteen dollars. Price sorting breaks ties by product ID for consistent pagination.
+
+13
+00:02:06,450 --> 00:02:16,300
+The textbook is eighteen dollars. Its stock badge polls every four seconds. Reviews load separately, so the main product can appear first.
+
+14
+00:02:16,950 --> 00:02:26,800
+We now switch to an isolated copy of the application with synthetic accounts. These purchases and price changes leave the public database untouched.
+
+15
+00:02:27,450 --> 00:02:37,300
+A visitor who selects Reserve is asked to sign in. The application remembers which product the visitor was looking at.
+
+16
+00:02:37,950 --> 00:02:47,800
+After authentication, the buyer returns to the textbook. The server checks the price and remaining quantity again when the buyer reserves a copy.
+
+17
+00:02:48,450 --> 00:02:58,300
+The new reservation appears at the top of the order list. The receipt keeps the original amount even if the seller changes the price later.
+
+18
+00:02:58,950 --> 00:03:08,800
+This buyer tries to open order two, which belongs to someone else. The server returns a 404 without disclosing another buyerâ€™s details.
+
+19
+00:03:09,450 --> 00:03:19,300
+The heart adds an item to the wishlist. A unique buyer and product pair prevents duplicates, and saving an item does not change stock.
+
+20
+00:03:19,950 --> 00:03:29,800
+Now we sign in as the seller. North Gate One sees its own completed sales, profile and collection instructions.
+
+21
+00:03:30,450 --> 00:03:40,300
+The seller opens incoming orders and confirms the textbook reservation. This changes the status without subtracting a second unit from inventory.
+
+22
+00:03:40,950 --> 00:03:50,800
+Once the item changes hands, the seller marks the order completed. Only a buyer with a completed order can post a review.
+
+23
+00:03:51,450 --> 00:04:01,300
+The seller changes the price from eighteen dollars to eighteen seventy-five. The edit form also checks whether stock has changed since the page opened.
+
+24
+00:04:01,950 --> 00:04:11,800
+Publishing invalidates the shared products tag. Opening the public product route immediately shows the new price without waiting a minute.
+
+25
+00:04:12,450 --> 00:04:22,300
+A search with both price limits set to eighteen seventy-five finds the updated listing. The demonstration restores the original price next.
+
+26
+00:04:22,950 --> 00:04:32,800
+Publishing the original price returns the book to eighteen dollars. The short storefront address is a rewrite of the vendor route.
+
+27
+00:04:33,450 --> 00:04:43,300
+The administrator can see aggregate member, listing and order counts. Every protected operation independently checks the signed-in userâ€™s role.
+
+28
+00:04:43,950 --> 00:04:53,800
+Administrators can approve or suspend a shop, remove a listing, or moderate a review. These screens use the same isolated test database.
+
+29
+00:04:54,450 --> 00:05:04,300
+The refund policy is a prebuilt article. CampusMart tracks reservations and pickup, while payment takes place directly with the seller.
+
+30
+00:05:04,950 --> 00:05:14,800
+Two buyers compete for one unit. One receives an order number, the other receives null, and the final count is one order with zero units left.
+
+31
+00:05:15,450 --> 00:05:25,300
+Try the live marketplace or open the public GitHub repository for the source, setup instructions and tests. Both links are in the report.

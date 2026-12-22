@@ -2,7 +2,7 @@
 
 | Time | Demonstration | Question to explain |
 | --- | --- | --- |
-| 0–2 min | Open home, top-level books and a nested category. | Why prebuild only popular paths? How do generated paths differ from first-request renders? |
+| 0–2 min | Spin Orbit, pause motion, filter Tech and rotate the headphones. | Why render still images for the grid? How do the WebGL fallback and reduced motion setting differ? |
 | 2–4 min | Search for the calculus book. Open product 1 and reserve while signed out. | Which parts of the catalogue use the client? How is the next URL validated? |
 | 4–6 min | Sign in as buyer1. Reserve, inspect the order and open /account/orders/2. | Why check both the proxy and the order query? What is stored in the cookie? |
 | 6–8 min | Sign in separately as vendor1. Edit product 1, publish and reload the buyer tab. Restore the price. | Why does a tag update affect multiple pages? Why poll stock anyway? |
