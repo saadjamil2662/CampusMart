@@ -1,8 +1,14 @@
 import { auth } from "@/actions";
 import Link from "next/link";
-import {Suspense} from 'react'
-export default function Page(props:{ searchParams: Promise<{ next?: string }> }){
- return <Suspense fallback={<div className="skeleton"/>}><Credentials {...props}/></Suspense>
+import { Suspense } from "react";
+export default function Page(props: {
+  searchParams: Promise<{ next?: string }>;
+}) {
+  return (
+    <Suspense fallback={<div className="skeleton" />}>
+      <Credentials {...props} />
+    </Suspense>
+  );
 }
 async function Credentials({
   searchParams,
@@ -33,6 +39,9 @@ async function Credentials({
       </form>
       <Link href={"/register?next=" + encodeURIComponent(next)}>
         Create account
+      </Link>
+      <Link className="sell-link" href="/register?role=vendor">
+        Open a vendor account
       </Link>
     </>
   );

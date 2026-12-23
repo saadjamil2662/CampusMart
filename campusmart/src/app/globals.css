@@ -1112,3 +1112,475 @@ aside strong {
     display: none;
   }
 }
+.auth .sell-link {
+  display: block;
+  margin-top: 12px;
+}
+.auth a {
+  font-weight: 600;
+  color: #233dd9;
+}
+.roles {
+  display: flex;
+  gap: 10px;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+.roles legend {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.roles label {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  background: white;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  margin: 0;
+  padding: 13px 4px;
+}
+.roles label:has(:checked) {
+  background: #edf0ff;
+  color: #233dd9;
+  border-color: var(--blue);
+}
+.roles label:focus-within {
+  outline: 3px solid #ff8244;
+}
+.roles label > * {
+  margin: 0;
+  width: 19px;
+}
+.roles input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.apply-note {
+  font-size: 14px;
+  color: #404563;
+}
+.workspace {
+  background: linear-gradient(165deg, #eef1ff 0, #f7f8fc 520px);
+  min-height: 100dvh;
+}
+.workspace main {
+  max-width: 1230px;
+  padding-top: 0;
+}
+.desk-top,
+.desk-heading,
+.vendor-review,
+.order-line,
+.desk-stats span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.desk-top {
+  padding: 24px 0;
+  border-bottom: 1px solid #d9dfef;
+}
+.desk-top > a:last-child,
+.desk-links a,
+.desk-banner a,
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.desk-top > a:last-child {
+  font-size: 14px;
+  font-weight: 600;
+  color: #38405f;
+}
+.workspace .desk {
+  gap: clamp(20px, 3vw, 48px);
+  margin: 30px 0;
+}
+.workspace aside {
+  width: 235px;
+  min-width: 200px;
+  flex-shrink: 0;
+  padding: 16px;
+  gap: 14px;
+  box-shadow: 0 12px 40px #18296908;
+}
+.identity {
+  padding: 6px 5px 18px;
+  border-bottom: 1px solid #eceef6;
+  min-width: 0;
+}
+.identity b {
+  background: var(--lime);
+  color: #182261;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  font-size: 21px;
+}
+.identity strong,
+.identity small,
+.order-line strong,
+.order-line small {
+  display: block;
+  padding: 0;
+}
+.identity strong {
+  font-size: 16px;
+}
+.identity small,
+.order-line small,
+.vendor-review small {
+  color: #595e76;
+}
+.identity small,
+.state {
+  text-transform: capitalize;
+}
+.desk-links {
+  display: grid;
+  gap: 4px;
+}
+.desk-links a {
+  padding: 12px;
+  font-weight: 550;
+  font-size: 15px;
+  color: #424761;
+}
+.desk-links a[aria-current] {
+  background: #e9edff;
+  color: #233dd9;
+}
+.desk aside form {
+  border-top: 1px solid #eceef6;
+  padding-top: 12px;
+}
+.workspace aside button {
+  background: none;
+  color: #535870;
+  margin: 0;
+  padding: 10px 12px;
+}
+.workspace section {
+  overflow-wrap: anywhere;
+}
+.desk section > h1 {
+  font-size: clamp(32px, 3vw, 46px);
+  margin: 10px 0 22px;
+}
+.desk section h2 {
+  font-size: clamp(23px, 2vw, 30px);
+}
+.desk-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-radius: 26px;
+  background:
+    radial-gradient(#ffffff30 1px, transparent 1px) right/18px 18px,
+    linear-gradient(110deg, #182dcc, #344dfa 68%, #576aff);
+  color: white;
+  overflow: hidden;
+  padding: clamp(22px, 3vw, 40px);
+  position: relative;
+}
+.desk-banner > div {
+  width: 65%;
+  z-index: 1;
+}
+.desk-banner h1 {
+  font-size: clamp(34px, 3.6vw, 54px);
+  margin: 0;
+}
+.desk-banner p {
+  margin: 10px 0 22px;
+  max-width: 440px;
+}
+.desk section .desk-banner a {
+  display: inline-flex;
+  background: var(--lime);
+  color: #141938;
+  border-radius: 40px;
+  padding: 12px 19px;
+  font-weight: 650;
+  font-size: 15px;
+}
+.desk-banner img {
+  position: absolute;
+  right: 1%;
+  width: 36%;
+  height: 95%;
+  object-fit: contain;
+  transform: rotate(-6deg);
+}
+.desk-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 20px 0 30px;
+}
+.desk-stats > *,
+.desk section .order-line,
+.profile-box,
+.empty-state,
+.desk section > form:not(.panel) {
+  background: white;
+  border: 1px solid #e1e4ee;
+  border-radius: 18px;
+  padding: 20px;
+  color: var(--ink);
+}
+.desk section .desk-stats > * {
+  color: var(--ink);
+}
+.desk-stats span {
+  font-size: 14px;
+  color: #505673;
+  font-weight: 550;
+}
+.desk-stats strong {
+  display: block;
+  font: 700 clamp(22px, 2.5vw, 34px)/1.12 var(--space);
+  letter-spacing: -0.04em;
+  margin-top: 12px;
+}
+.desk-stats a:hover,
+.desk section .order-line:hover,
+.desk .vendor-review:target {
+  border-color: #8d9aff;
+}
+.desk-heading {
+  margin: 24px 0 15px;
+}
+.desk-heading h2 {
+  margin: 0;
+}
+.desk-heading a {
+  font-weight: 600;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.desk section .order-line,
+.desk section > form {
+  margin: 10px 0;
+}
+.order-line div,
+.vendor-review > div:first-child {
+  flex: 1;
+  min-width: 0;
+}
+.order-line b {
+  font-size: 15px;
+}
+.state {
+  font-weight: 600;
+  display: inline-block;
+  font-size: 13px;
+  color: #825000;
+  background: #fff1ce;
+  padding: 5px 12px;
+  border-radius: 24px;
+}
+.state:is([data-state="approved"], [data-state="completed"]) {
+  background: #dbf8e8;
+  color: #176042;
+}
+.state:is([data-state="cancelled"], [data-state="suspended"]),
+.desk button:is([value="suspended"], [name="delete"], [value="cancelled"]) {
+  background: #ffeded;
+  color: #a72e40;
+}
+.vendor-review h3,
+.empty-state h3 {
+  margin: 10px 0 4px;
+  font-size: 22px;
+}
+.vendor-review p,
+.empty-state p {
+  margin: 6px 0;
+  color: #545974;
+}
+.desk .profile-box {
+  margin-top: 18px;
+}
+.desk section label > *:not([type="number"]) {
+  width: 100%;
+}
+.desk section > form:not(:has(label)),
+.desk section .panel:has(button) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.desk section > form:not(:has(label)) button:first-of-type {
+  margin-left: auto;
+}
+.desk section button {
+  margin: 0;
+}
+.desk section form button + button {
+  margin-left: 6px;
+}
+.desk section .panel a,
+.desk section form a {
+  font-weight: 550;
+}
+.desk section form input[name="q"] {
+  flex: 1;
+  min-width: 120px;
+}
+@media (max-width: 880px) {
+  .workspace aside {
+    width: 100%;
+    gap: 10px;
+    justify-content: space-between;
+  }
+  .identity,
+  .workspace aside form {
+    border: 0;
+    padding: 0;
+  }
+  .desk-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 3px;
+  }
+  .desk-links a {
+    padding: 10px;
+  }
+}
+@media (max-width: 680px) {
+  .workspace main {
+    width: 93%;
+  }
+  .desk-top {
+    padding: 16px 0;
+  }
+  .desk-top > a:last-child {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .workspace .desk {
+    margin: 16px 0;
+  }
+  .workspace aside {
+    margin-bottom: 16px;
+    padding: 12px;
+    border-radius: 18px;
+  }
+  .identity {
+    flex: 1;
+  }
+  .identity b {
+    width: 34px;
+    height: 34px;
+    font-size: 16px;
+  }
+  .desk-links {
+    order: 3;
+    width: 100%;
+    border-top: 1px solid #eceef6;
+    padding-top: 9px;
+  }
+  .desk-links a,
+  .workspace aside button {
+    font-size: 13px;
+    gap: 5px;
+    padding: 8px;
+  }
+  .desk-links svg {
+    width: 15px;
+  }
+  .desk-banner {
+    padding: 22px 17px;
+    border-radius: 19px;
+  }
+  .desk-banner > div {
+    width: 73%;
+  }
+  .desk-banner h1 {
+    font-size: 29px;
+  }
+  .desk-banner img {
+    width: 33%;
+    right: -3%;
+    top: 6px;
+    height: 60%;
+  }
+  .desk-banner p {
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .desk-stats {
+    gap: 6px;
+    margin: 12px 0 22px;
+  }
+  .desk-stats > * {
+    padding: 12px 8px;
+    border-radius: 14px;
+  }
+  .desk-stats span {
+    font-size: 12px;
+    line-height: 1.2;
+    min-height: 29px;
+  }
+  .desk-stats svg {
+    display: none;
+  }
+  .desk-stats strong {
+    font-size: clamp(16px, 4.7vw, 26px);
+    margin-top: 6px;
+  }
+  .desk section .order-line,
+  .profile-box,
+  .empty-state,
+  .desk section > form:not(.panel) {
+    padding: 14px;
+  }
+  .order-line,
+  .vendor-review {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .vendor-review > div:first-child,
+  .order-line div {
+    flex-basis: 100%;
+  }
+  .desk section form button {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+}
+.desk section .panel.row > a,
+.desk section .panel > div:first-child:not(:last-child) {
+  flex: 1;
+  min-width: min(185px, 100%);
+}
+.desk section .panel strong,
+.desk section .panel small {
+  display: block;
+}
+.desk section .panel small {
+  color: #545974;
+  margin-top: 4px;
+}
+.desk section .panel.row > button[name="delete"] {
+  margin-left: 0;
+}
+.state[data-state="published"] {
+  background: #dbf8e8;
+  color: #176042;
+}

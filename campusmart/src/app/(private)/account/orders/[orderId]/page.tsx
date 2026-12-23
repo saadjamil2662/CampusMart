@@ -19,13 +19,19 @@ export default async function Page({
   return (
     <>
       <h1>Order #{o.id}</h1>
-      <h2>{o.status}</h2>
-      <Link href={"/products/" + o.product}>
-        {o.quantity} × {o.title}
-      </Link>
-      <p>
-        {o.name} · {money(o.total_cents)}
-      </p>
+      <div className="profile-box">
+        <h2 className="state" data-state={o.status}>
+          {o.status}
+        </h2>
+        <br />
+        <Link href={"/products/" + o.product}>
+          {o.quantity} × {o.title}
+        </Link>
+        <p>
+          {o.name} · {money(o.total_cents)}
+        </p>
+        <Link href="/account/orders">← All orders</Link>
+      </div>
     </>
   );
 }

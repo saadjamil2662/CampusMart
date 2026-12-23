@@ -30,7 +30,7 @@ Use Node 24.12+ or 25 and PostgreSQL. From campusmart run `npm ci`. Copy .env.ex
 
 2. Run `npm run dev` or `npm run build -- --webpack` followed by `npm start`. Use http://localhost:3000. Keep Postgres running through build and runtime. The current product illustrations are WebP renders. The earlier PNGs are retained for compatibility.
 
-3. Use buyer1@campus.test, vendor1@campus.test or admin@campus.test with DEMO_PASSWORD from your private .env.local. Sign out in the corresponding dashboard before switching roles. All registrations are buyers. Vendor and admin accounts are provisioned by the seed.
+3. Use buyer1@campus.test, vendor1@campus.test or admin@campus.test with DEMO_PASSWORD from your private .env.local. Sign out in the corresponding dashboard before switching roles. Registration offers buyer and vendor accounts. Vendors submit a shop name and description, then wait for approval under Admin > Vendors. Only provisioned admins can approve shops. Public registration cannot create admins.
 
 4. On this PC the isolated cluster lives in the parent .pgdata folder. After a reboot, run `pg_ctl -D .pgdata -l database.log -o "-p 55439 -h 127.0.0.1" start` from the parent folder. Stop with `pg_ctl -D .pgdata stop` after stopping Next.
 

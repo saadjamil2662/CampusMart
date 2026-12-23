@@ -21,8 +21,12 @@ function fail(path: string, message: string): never {
 }
 export async function auth(register: boolean, data: FormData) {
   const next = safe(String(data.get("next")));
+  const vendor = register && data.get("role") === "vendor";
   const path =
-    (register ? "/register" : "/login") + "?next=" + encodeURIComponent(next);
+    (register ? "/register" : "/login") +
+    "?next=" +
+    encodeURIComponent(next) +
+    (vendor ? "&role=vendor" : "");
   const result = z
     .object({ email: z.email().max(200), password: z.string().min(8).max(64) })
     .safeParse(Object.fromEntries(data));
@@ -38,9 +42,20 @@ export async function auth(register: boolean, data: FormData) {
   if (register) {
     const name = String(data.get("name") || "").trim();
     if (!name || name.length > 70) fail(path, "Enter your name.");
-    const rows =
-      await db`insert into users(name,email,password_hash) values(${name},${email},${await bcrypt.hash(pw, 12)}) on conflict do nothing returning id`;
-    if (!rows.length) fail(path, "Email already registered.");
+    const shop = String(data.get("shop") ?? "").trim();
+    const about = String(data.get("description") ?? "").trim();
+    if (vendor && (!shop || shop.length > 80 || !about || about.length > 600))
+      fail(path, "Enter a shop name and a short description.");
+    const hash = await bcrypt.hash(pw, 12);
+    const created = await db.begin(async (s) => {
+      const [owner] =
+        await s`insert into users(name,email,password_hash,role) values(${name},${email},${hash},${vendor ? "vendor" : "buyer"}) on conflict (email) do nothing returning id`;
+      if (!owner) return false;
+      if (vendor)
+        await s`insert into vendors(owner_id,slug,name,description,status) values(${owner.id},${"shop-" + owner.id},${shop},${about},'pending')`;
+      return true;
+    });
+    if (!created) fail(path, "Email already registered.");
   }
   const [u] = await db`select * from users where email=${email}`;
   if (!u || !(await bcrypt.compare(pw, u.password_hash)))
@@ -55,7 +70,7 @@ export async function auth(register: boolean, data: FormData) {
     maxAge: 604800,
   });
   redirect(
-    next ||
+    (u.role === "buyer" && !/^\/(admin|vendor)([/?]|$)/.test(next) && next) ||
       (u.role === "buyer"
         ? "/account"
         : u.role === "vendor"
