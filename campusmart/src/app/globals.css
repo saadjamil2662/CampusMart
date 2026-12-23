@@ -685,14 +685,16 @@ aside strong {
 .grid .panel:nth-child(3n + 2):before {
   background-color: #7063da;
 }
-body:has(.auth) {
+.auth-page {
+  min-height: 100dvh;
+  padding-block: 7vh;
   background-color: #243fe5;
   background-image: radial-gradient(#ffffff38 0.8px, transparent 1px);
   background-size: 18px 18px;
 }
 .auth {
   max-width: 430px;
-  margin: 7vh auto;
+  margin: 0 auto;
   min-height: auto;
   padding: 36px;
   box-shadow: 0 26px 65px #0e1e7e66;
